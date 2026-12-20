@@ -71,6 +71,7 @@ footer{text-align:center;padding:22px;color:#888;font-size:11px;border-top:1px s
   <button data-cat="movie-videos">MOVIE VIDEOS</button>
   <button data-cat="political-videos">POLITICAL VIDEOS</button>
   <button data-cat="movie-scenes">MOVIE SCENES</button>
+  <button data-cat="All photos and Videos">All Photos Amd Video</button>
 </nav>
 <main>
   <div class="section-head">
@@ -98,6 +99,7 @@ footer{text-align:center;padding:22px;color:#888;font-size:11px;border-top:1px s
         <option value="movie-videos">Movie Videos</option>
         <option value="political-videos">Political Videos</option>
         <option value="movie-scenes">Movie Scenes</option>
+        <option value="All photos and video">All photos and videos</option>
       </select>
       <input id="files" type="file" accept="image/*,video/*" multiple>
       <button id="addBtn">ADD TO GALLERY</button>
@@ -115,6 +117,7 @@ const labels = {
   "movie-videos":"MOVIE VIDEOS",
   "political-videos":"POLITICAL VIDEOS",
   "movie-scenes":"MOVIE SCENES"
+  "all photos and videos":"ALL PHOTOS AND VIDEOS"
 };
 let activeCategory = "all";
 let media = [];
@@ -203,7 +206,8 @@ render();
   <p>All Pawan Kalyan Photos & Videos</p>
 
   <a href="https://drive.google.com/drive/mobile/folders/12o6tcs1IMWtN1Z78rXt21McBxXn5qASo"
-     target="_blank">
+     </option>
+  </select>
      OPEN MEDIA GALLERY<API>"AIzaSyBa5IR0fNHnduW-mqcKU42gewkDJc-RTXY"</API>
   </a>
   </section>
