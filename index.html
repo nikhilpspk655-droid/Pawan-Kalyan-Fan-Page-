@@ -97,6 +97,59 @@ footer{text-align:center;padding:22px;color:#888;font-size:11px;border-top:1px s
         <option value="movie-scenes">Movie Scenes</option>
         <option value="All photos and video">All photos and videos</option>
       </select>
+      
+const API_KEY = "AIzaSyBa5IR0fNH";
+const FOLDER_ID = "12o6tcs1IMWtN1Z78rXt21McBxXn5qASo";
+
+async function loadGallery() {
+  const gallery = document.getElementById("gallery");
+
+  gallery.innerHTML = "<p>Loading Gallery...</p>";
+
+  try {
+    const url =
+      `https://www.googleapis.com/drive/v3/files?` +
+      `q='${FOLDER_ID}'+in+parents+and+trashed=false` +
+      `&key=${API_KEY}` +
+      `&fields=files(id,name,mimeType,thumbnailLink,webViewLink)` +
+      `&pageSize=100`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Drive API Error");
+    }
+
+    gallery.innerHTML = "";
+
+    data.files.forEach(file => {
+      const item = document.createElement("div");
+      item.className = "gallery-item";
+
+      if (file.mimeType.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = `https://drive.google.com/thumbnail?id=${file.id}&sz=w1000`;
+        img.alt = file.name;
+        item.appendChild(img);
+      } 
+      else if (file.mimeType.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.src = `https://drive.google.com/uc?export=download&id=${file.id}`;
+        video.controls = true;
+        item.appendChild(video);
+      }
+
+      gallery.appendChild(item);
+    });
+
+  } catch (error) {
+    gallery.innerHTML = `<p>Gallery Error: ${error.message}</p>`;
+  }
+}
+
+loadGallery();
+      
       <input id="files" type="file" accept="image/*,video/*" multiple>
       <button id="addBtn">ADD TO GALLERY</button>
       <p class="note">Prototype note: files are kept in this browser only. They are not uploaded to a public server.</p>
@@ -114,7 +167,60 @@ const labels = {
   "political-videos":"POLITICAL VIDEOS",
   "movie-scenes":"MOVIE SCENES"
   "all photos and videos":"ALL PHOTOS AND VIDEOS"
+  
 };
+const API_KEY = "AIzaSyBa5IR0fNH";
+const FOLDER_ID = "12o6tcs1IMWtN1Z78rXt21McBxXn5qASo";
+
+async function loadGallery() {
+  const gallery = document.getElementById("gallery");
+
+  gallery.innerHTML = "<p>Loading Gallery...</p>";
+
+  try {
+    const url =
+      `https://www.googleapis.com/drive/v3/files?` +
+      `q='${FOLDER_ID}'+in+parents+and+trashed=false` +
+      `&key=${API_KEY}` +
+      `&fields=files(id,name,mimeType,thumbnailLink,webViewLink)` +
+      `&pageSize=100`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Drive API Error");
+    }
+
+    gallery.innerHTML = "";
+
+    data.files.forEach(file => {
+      const item = document.createElement("div");
+      item.className = "gallery-item";
+
+      if (file.mimeType.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = `https://drive.google.com/thumbnail?id=${file.id}&sz=w1000`;
+        img.alt = file.name;
+        item.appendChild(img);
+      } 
+      else if (file.mimeType.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.src = `https://drive.google.com/uc?export=download&id=${file.id}`;
+        video.controls = true;
+        item.appendChild(video);
+      }
+
+      gallery.appendChild(item);
+    });
+
+  } catch (error) {
+    gallery.innerHTML = `<p>Gallery Error: ${error.message}</p>`;
+  }
+}
+
+loadGallery();
+  
 let activeCategory = "all";
 let media = [];
 let admin = false;
