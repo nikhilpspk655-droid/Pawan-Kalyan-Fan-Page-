@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Pawan Kalyan Fan Page</title>
+<style>
+:root{--red:#e50920;--deep:#79000b;--bg:#080808;--panel:#141414;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#4b080d 0%,#170608 28%,#080808 65%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:34px 18px 28px;text-align:center;border-bottom:1px solid #5d1018;background:linear-gradient(180deg,rgba(120,0,14,.35),rgba(0,0,0,.08))}
+.kicker{color:#ff4556;letter-spacing:5px;font-size:11px;font-weight:800}
+h1{margin:12px 0 6px;font-size:clamp(30px,7vw,58px);line-height:1.02;letter-spacing:1px;text-shadow:0 0 22px #b00018}
+h1 span{display:block;color:#e50920}
+.tagline{color:#c7bfc0;letter-spacing:2px;font-size:11px}
+nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:16px 12px;position:sticky;top:0;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid #351015}
+button,.upload-label{border:1px solid #7e1722;background:#171010;color:#fff;border-radius:8px;padding:11px 14px;font-weight:700;cursor:pointer}
+button:hover,.upload-label:hover{background:#9d0719;border-color:#e50920}
+nav button.active{background:var(--red);border-color:var(--red)}
+main{max-width:1100px;margin:auto;padding:25px 16px 50px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+h2{margin:0;font-size:22px;letter-spacing:1px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.item{background:linear-gradient(145deg,#1a1011,#101010);border:1px solid #42131a;border-radius:12px;overflow:hidden}
+.item img,.item video{width:100%;height:190px;object-fit:cover;display:block;background:#050505}
+.item-info{padding:11px}
+.item-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.item-info small{display:block;color:#aaa;margin-top:5px}
+.item-actions{display:flex;gap:8px;margin-top:10px}
+.item-actions a{flex:1;text-align:center;text-decoration:none;color:#fff;background:#9d0719;padding:9px;border-radius:6px;font-size:12px;font-weight:700}
+.empty{grid-column:1/-1;padding:42px 15px;text-align:center;border:1px dashed #5a2028;border-radius:12px;color:#aaa}
+.admin{margin-top:32px;padding:18px;background:#111;border:1px solid #65121d;border-radius:12px}
+.admin h2{margin-bottom:8px}
+.admin p{color:#aaa;font-size:13px;line-height:1.5}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+input,select{background:#080808;color:#fff;border:1px solid #55202a;border-radius:7px;padding:11px;max-width:100%}
+input[type=file]{width:100%;margin:10px 0}
+#uploadArea{display:none;margin-top:14px;border-top:1px solid #3c171d;padding-top:14px}
+.note{font-size:12px;color:#d7aeb2!important}
+footer{text-align:center;padding:22px;color:#888;font-size:11px;border-top:1px solid #351015;letter-spacing:1px}
+@media(max-width:520px){nav button{padding:9px 10px;font-size:11px}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item img,.item video{height:135px}.item-info{padding:9px}.item-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">THE POWER STAR FAN UNIVERSE</div>
+  <h1>PAWAN KALYAN <span>FAN PAGE</span></h1>
+  <div class="tagline">MOVIES • POLITICS • MOMENTS</div>
+</header>
+<nav id="tabs">
+  <button class="active" data-cat="all">ALL</button>
+  <button data-cat="movie-photos">MOVIE PHOTOS</button>
+  <button data-cat="political-photos">POLITICAL PHOTOS</button>
+  <button data-cat="movie-videos">MOVIE VIDEOS</button>
+  <button data-cat="political-videos">POLITICAL VIDEOS</button>
+  <button data-cat="movie-scenes">MOVIE SCENES</button>
+</nav>
+<main>
+  <div class="section-head">
+    <div><h2 id="sectionTitle">ALL MEDIA</h2><p>Fan-made media gallery</p></div>
+    <span class="kicker">OG CINEMATIC STYLE</span>
+  </div>
+  <section id="gallery"><div class="empty">No media uploaded yet.</div></section>
+
+  <section class="admin">
+    <h2>ADMIN ACCESS</h2>
+    <p>Only the page admin should upload media. Sign in to add photos or videos to a category.</p>
+    <div class="row" id="loginRow">
+      <input id="password" type="password" placeholder="Enter admin password" autocomplete="current-password">
+      <button id="loginBtn">ADMIN LOGIN</button>
+    </div>
+    <div id="uploadArea">
+      <div class="row">
+        <strong style="color:#ff5261">ADMIN MODE ACTIVE</strong>
+        <button id="logoutBtn">LOG OUT</button>
+      </div>
+      <label for="category">Choose category</label><br><br>
+      <select id="category">
+        <option value="movie-photos">Movie Photos</option>
+        <option value="political-photos">Political Photos</option>
+        <option value="movie-videos">Movie Videos</option>
+        <option value="political-videos">Political Videos</option>
+        <option value="movie-scenes">Movie Scenes</option>
+      </select>
+      <input id="files" type="file" accept="image/*,video/*" multiple>
+      <button id="addBtn">ADD TO GALLERY</button>
+      <p class="note">Prototype note: files are kept in this browser only. They are not uploaded to a public server.</p>
+    </div>
+    <p class="note">Important: this one-file demo uses a browser-side password check and is not secure for a publicly hosted website. Use server-side authentication and cloud storage before publishing private admin uploads.</p>
+  </section>
+</main>
+<footer>PAWAN KALYAN FAN PAGE · FAN-MADE MEDIA ARCHIVE</footer>
+<script>
+const ADMIN_PASSWORD = "JAI JANASENA"; // Demo only — do not use as production security.
+const labels = {
+  "movie-photos":"MOVIE PHOTOS",
+  "political-photos":"POLITICAL PHOTOS",
+  "movie-videos":"MOVIE VIDEOS",
+  "political-videos":"POLITICAL VIDEOS",
+  "movie-scenes":"MOVIE SCENES"
+};
+let activeCategory = "all";
+let media = [];
+let admin = false;
+const gallery = document.getElementById("gallery");
+const title = document.getElementById("sectionTitle");
+
+document.querySelectorAll("#tabs button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.cat;
+    title.textContent = activeCategory === "all" ? "ALL MEDIA" : labels[activeCategory];
+    render();
+  });
+});
+
+document.getElementById("loginBtn").addEventListener("click",()=>{
+  const value = document.getElementById("password").value;
+  if(value === ADMIN_PASSWORD){
+    admin = true;
+    document.getElementById("loginRow").style.display = "none";
+    document.getElementById("uploadArea").style.display = "block";
+    document.getElementById("password").value = "";
+  } else {
+    alert("Incorrect password.");
+  }
+});
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") document.getElementById("loginBtn").click();
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+  admin = false;
+  document.getElementById("uploadArea").style.display = "none";
+  document.getElementById("loginRow").style.display = "flex";
+});
+document.getElementById("addBtn").addEventListener("click",()=>{
+  if(!admin) return alert("Admin login required.");
+  const files = [...document.getElementById("files").files];
+  if(!files.length) return alert("Choose at least one photo or video.");
+  const category = document.getElementById("category").value;
+  files.forEach(file=>{
+    const url = URL.createObjectURL(file);
+    media.push({name:file.name,category,url,type:file.type});
+  });
+  document.getElementById("files").value = "";
+  render();
+});
+function render(){
+  gallery.innerHTML = "";
+  const shown = activeCategory === "all" ? media : media.filter(x=>x.category===activeCategory);
+  if(!shown.length){
+    gallery.innerHTML = '<div class="empty">No media in this category yet.</div>';
+    return;
+  }
+  shown.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "item";
+    const isVideo = item.type.startsWith("video/");
+    const preview = document.createElement(isVideo ? "video" : "img");
+    preview.src = item.url;
+    if(isVideo){preview.controls=true;preview.preload="metadata";}
+    else preview.alt=item.name;
+    const info=document.createElement("div");
+    info.className="item-info";
+    const name=document.createElement("strong");
+    name.textContent=item.name;
+    const cat=document.createElement("small");
+    cat.textContent=labels[item.category];
+    const actions=document.createElement("div");
+    actions.className="item-actions";
+    const link=document.createElement("a");
+    link.href=item.url;
+    link.download=item.name;
+    link.textContent="DOWNLOAD";
+    actions.appendChild(link);
+    info.append(name,cat,actions);
+    card.append(preview,info);
+    gallery.appendChild(card);
+  });
+}
+render();
+</script>
+</body>
+</html>
